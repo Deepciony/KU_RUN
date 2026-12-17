@@ -3,6 +3,7 @@ name: Deploy to Windows VPS
 on:
   push:
     branches: [ "master" ]
+    paths: [ 'backend/**', '.github/workflows/backend-deploy.yml' ]
   workflow_dispatch:
 
 jobs:
@@ -19,14 +20,15 @@ jobs:
         shell: powershell
         run: |
           # ================= CONFIG =================
-          $PROJECT_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in-Backend"
+          $REPO_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in"
+          $PROJECT_PATH = "$REPO_PATH\backend"
           $SERVICE_EXE = "KURunService.exe"
           # ==========================================
 
           Write-Host "Starting Deployment to $PROJECT_PATH..."
 
           # 1. Go to project directory
-          cd $PROJECT_PATH
+          cd $REPO_PATH
 
           # 2. Pull latest code
           Write-Host "Pulling latest code..."
@@ -34,6 +36,7 @@ jobs:
           
           # Force reset to match GitHub (Be careful: local changes will be lost)
           git reset --hard origin/master
+          Set-Location $PROJECT_PATH
 
           # 3. Update dependencies
           if (Test-Path "env\Scripts\pip.exe") {

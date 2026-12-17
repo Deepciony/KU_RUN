@@ -3,6 +3,7 @@ name: Deploy Staging Frontend to Windows VPS
 on:
   push:
     branches: [ "staging" ]
+    paths: [ 'frontend/**', '.github/workflows/frontend-deploy-staging.yml' ]
 
 jobs:
   deploy-staging:
@@ -19,7 +20,8 @@ jobs:
         run: |
           # ================= CONFIG =================
           # Note: This folder must be created and git cloned manually first!
-          $PROJECT_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in-Frontend-Staging" 
+          $REPO_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in-Staging"
+          $PROJECT_PATH = "$REPO_PATH\frontend" 
           $PM2_NAME = "ku-run-frontend-staging"
           $PORT = 4174
           # ==========================================
@@ -31,11 +33,12 @@ jobs:
               exit 1
           }
 
-          Set-Location $PROJECT_PATH
+          Set-Location $REPO_PATH
 
           # Pull latest code from staging branch
           git fetch origin staging
           git reset --hard origin/staging
+          Set-Location $PROJECT_PATH
 
           # Install deps
           pnpm install --frozen-lockfile

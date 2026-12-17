@@ -1,14 +1,19 @@
-name: Development CI
+name: Backend CI
 
 on:
   push:
-    branches: [ "dev-isolated", "feature/*" ]
+    branches: [ "staging", "feature/*" ]
+    paths: [ 'backend/**', '.github/workflows/backend-ci.yml' ]
   pull_request:
-    branches: [ "master", "dev-isolated" ]
+    branches: [ "master", "staging" ]
+    paths: [ 'backend/**', '.github/workflows/backend-ci.yml' ]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     
     services:
       postgres:

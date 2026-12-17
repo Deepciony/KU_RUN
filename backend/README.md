@@ -14,7 +14,7 @@ pytest tests/ -v
 ```
 
 ## Documentation
-Project documentation files are in the `docs/` directory.
+Project documentation is in [`../docs/backend/`](../docs/backend/).
 
 ## Scripts
 Utility scripts (safe test DB helpers) are in the `scripts/` directory — for example `scripts/clear_test_db.py`.

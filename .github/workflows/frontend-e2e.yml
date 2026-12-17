@@ -1,16 +1,21 @@
-name: CI + E2E
+name: Frontend CI + E2E
 
 on:
   push:
     branches: [ master ]
+    paths: [ 'frontend/**', '.github/workflows/frontend-e2e.yml' ]
   pull_request:
     branches: [ master ]
+    paths: [ 'frontend/**', '.github/workflows/frontend-e2e.yml' ]
 
 jobs:
   e2e:
     name: Typecheck, Build, Preview + Playwright E2E
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
 
@@ -26,6 +31,7 @@ jobs:
         with:
           node-version: '22'
           cache: 'pnpm'
+          cache-dependency-path: frontend/pnpm-lock.yaml
 
       - name: "Debug: show Node/npm versions"
         run: |
@@ -74,4 +80,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: playwright-report
+          path: frontend/playwright-report

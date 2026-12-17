@@ -3,6 +3,7 @@ name: Deploy Frontend to Windows VPS
 on:
   push:
     branches: [ "master" ]
+    paths: [ 'frontend/**', '.github/workflows/frontend-deploy.yml' ]
 
 jobs:
   deploy:
@@ -18,7 +19,8 @@ jobs:
         shell: powershell
         run: |
           # ================= CONFIG =================
-          $PROJECT_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in-Frontend"
+          $REPO_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in"
+          $PROJECT_PATH = "$REPO_PATH\frontend"
           $PM2_NAME = "ku-run-frontend"
           $PORT = 4173
           # ==========================================
@@ -30,11 +32,12 @@ jobs:
               exit 1
           }
 
-          Set-Location $PROJECT_PATH
+          Set-Location $REPO_PATH
 
           # Pull latest code
           git fetch origin master
           git reset --hard origin/master
+          Set-Location $PROJECT_PATH
 
           # Install deps
           pnpm install --frozen-lockfile

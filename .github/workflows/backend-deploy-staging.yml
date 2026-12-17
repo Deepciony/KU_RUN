@@ -2,7 +2,8 @@ name: Deploy Staging to Windows VPS
 
 on:
   push:
-    branches: [ "dev-isolated" ]
+    branches: [ "staging" ]
+    paths: [ 'backend/**', '.github/workflows/backend-deploy-staging.yml' ]
   workflow_dispatch:
 
 jobs:
@@ -20,7 +21,8 @@ jobs:
         run: |
           # ================= STAGING CONFIG =================
           # Note: Separate folder for Staging
-          $PROJECT_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in-Backend-Staging"
+          $REPO_PATH = "C:\Users\Administrator\Desktop\Web Project\KU-run\KU-RUN-Check-in-Staging"
+          $PROJECT_PATH = "$REPO_PATH\backend"
           
           # Note: Separate Service for Staging (Must run on Port 8006)
           $SERVICE_EXE = "KURunServiceStaging.exe"
@@ -35,14 +37,15 @@ jobs:
           }
 
           # 1. Go to project directory
-          cd $PROJECT_PATH
+          cd $REPO_PATH
 
           # 2. Pull latest code
-          Write-Host "Pulling latest code for 'dev-isolated'..."
-          git fetch origin dev-isolated
+          Write-Host "Pulling latest code for 'staging'..."
+          git fetch origin staging
           
           # Force reset to match GitHub branch
-          git reset --hard origin/dev-isolated
+          git reset --hard origin/staging
+          Set-Location $PROJECT_PATH
 
           # 3. Update dependencies
           if (Test-Path "env\Scripts\pip.exe") {
